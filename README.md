@@ -24,7 +24,7 @@ Filtros: família, modelo, ano-modelo, cidade, forma de pagamento, período da v
 
 ## Tratamento da base antes da IA
 
-A base crua tinha datas em vários formatos, preços como `188k USD` ou por extenso, quilometragem em milhas e km, estados por nome e sigla, e erros de digitação em status (`DELIVERD`). O tratamento seguiu as regras do arquivo `Schema_Projeto_Porsche.md` e foi feito pelo script `Script_Projeto_Porsche.py`:
+A base crua tinha datas em vários formatos, preços como `188k USD` ou por extenso, quilometragem em milhas e km, estados por nome e sigla, e erros de digitação em status (`DELIVERD`). O tratamento foi feito antes de a base ir para a IA, no curso Criando Agentes de Tratamento de Dados, e resultou nestas regras:
 
 - datas em `AAAA-MM-DD`, ou `INVALID` quando a data não existe (24 das 100 vendas ficaram sem data válida e só entram nos gráficos quando o período está livre);
 - preço em dólares com duas casas decimais, quilometragem em milhas inteiras (km convertido por 0,621371);
@@ -85,6 +85,5 @@ O que mudou do primeiro prompt até a versão final:
 ## Arquivos
 
 - `index.html`: a dashboard (arquivo único, base embutida)
-- `Script_Projeto_Porsche.py`: script de tratamento da base
-- `Schema_Projeto_Porsche.md`: regras de sanitização
+- `Promt.md`: o prompt usado para gerar a dashboard
 - `2-imgs/`: prints da dashboard (topo e exemplo de filtro)
